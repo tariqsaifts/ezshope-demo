@@ -1,0 +1,137 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EzShope Prototype</title><style>
+:root{--p:#e50914;--bg:#050505;--card:#18181d;--card2:#24242a;--line:#303038;--muted:#aaa;--blue:#1479ff}
+*{box-sizing:border-box}body{margin:0;background:#111;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial;color:white}
+.phone{width:390px;height:844px;background:var(--bg);border:10px solid #222;border-radius:42px;overflow:hidden;position:relative;box-shadow:0 24px 70px #0009}
+.phone:before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:92px;height:26px;background:#000;border-radius:20px;z-index:50}
+.screen{display:none;height:100%;position:relative;overflow:hidden}.active{display:block}.full{height:100%;padding:48px 18px 88px;overflow:auto;scrollbar-width:none}.full::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
+.header{position:absolute;top:0;left:0;right:0;background:linear-gradient(#050505 88%,#050505cc);z-index:10;padding:50px 18px 12px;border-bottom:1px solid #15151a}
+.scroll{position:absolute;top:185px;left:0;right:0;bottom:78px;overflow:auto;padding:0 18px 18px;scrollbar-width:none}
+.nav{position:absolute;bottom:12px;left:18px;right:18px;height:62px;background:#121216f7;border:1px solid #2b2b31;border-radius:24px;display:flex;justify-content:space-around;align-items:center;box-shadow:0 16px 34px #0009;z-index:20}
+.nav button{background:none;border:0;color:#999;font-size:10px;font-weight:700;cursor:pointer}.nav .ico{font-size:20px;display:block;margin-bottom:3px}.nav .on{color:var(--p)}.nav .on:after{content:"";display:block;width:18px;height:3px;background:var(--p);border-radius:8px;margin:4px auto 0}
+.h1{font-size:26px;font-weight:900}.h2{font-size:20px;font-weight:900;margin:16px 0 10px}.sub{color:var(--muted);font-size:13px;line-height:1.4}.small{color:var(--muted);font-size:12px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.top{align-items:flex-start}
+.logo{font-size:38px;font-weight:900;color:var(--p)}.center{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:24px}
+.btn{background:var(--p);color:#fff;border:0;border-radius:16px;padding:14px 16px;font-weight:800;width:100%;margin:7px 0;box-shadow:0 10px 24px #e5091438;cursor:pointer}.sec{background:#29292f;box-shadow:none}.mini{width:auto;padding:9px 13px;font-size:12px;margin:0}
+.input{width:100%;background:#101013;border:1px solid #33343a;color:#fff;border-radius:17px;padding:13px 15px;margin:10px 0 0;font-size:14px}
+.card{background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:15px;margin:12px 0}.banner{background:linear-gradient(135deg,var(--p),#7c0008);border-radius:24px;padding:17px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;min-height:108px}.banner h2{margin:0;font-size:22px;line-height:1.1}.icon{font-size:50px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;min-height:92px}.emoji{font-size:26px;margin-bottom:8px}
+.avatar{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,var(--p),#7a0006);display:grid;place-items:center;font-weight:900;flex:none}.store,.driver{display:flex;align-items:center;gap:13px}.badge{background:#203527;color:#61e394;border:1px solid #2a7044;border-radius:999px;padding:5px 8px;font-size:11px;font-weight:800}.blue{background:#17283d;color:#88beff;border-color:#294c79}.red{background:#331d21;color:#ff9aa1;border-color:#703038}
+.map{height:118px;background:#e8ecf1;border-radius:22px;position:relative;overflow:hidden}.road{position:absolute;height:4px;background:#c6cbd1;width:150%;transform:rotate(-24deg);top:55px;left:-85px}.road2{position:absolute;height:3px;background:#d5d9de;width:120%;transform:rotate(18deg);top:88px;left:-30px}.pin{position:absolute;width:21px;height:21px;background:var(--p);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}.u{position:absolute;width:20px;height:20px;background:var(--blue);border:3px solid #fff;border-radius:50%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:1px solid var(--line);background:#111;border-radius:999px;padding:8px 10px;color:#ddd;font-size:12px}.item{background:#111;border:1px solid #303038;border-radius:14px;padding:10px;margin:7px 0;font-size:13px}
+.timeline{border-left:3px solid #333;margin:18px 0 0 12px}.step{padding:0 0 21px 20px;position:relative}.step:before{content:"";position:absolute;left:-10px;top:0;width:16px;height:16px;border-radius:50%;background:#444}.done:before{background:var(--p)}
+.video{height:360px;border-radius:26px;background:linear-gradient(145deg,#343434,#060606);display:grid;place-items:center;border:1px solid #333;position:relative}.miniCam{position:absolute;right:14px;top:14px;width:86px;height:114px;border-radius:18px;background:#222;border:2px solid #fff;display:grid;place-items:center;font-size:11px}.receipt{height:145px;border:2px dashed #555;border-radius:18px;display:grid;place-items:center;color:#aaa;background:#111}.price{font-size:22px;font-weight:900}.review{border-left:3px solid var(--p);padding-left:10px;margin:8px 0;color:#ddd;font-size:12px}
+</style></head><body><div class="phone">
+
+<section class="screen active" id="splash"><div class="center"><div class="logo">EzShope</div><p class="sub">Shop Live. Delivered Easy.</p><button class="btn" onclick="go('login')">Start Demo</button></div></section>
+<section class="screen" id="login"><div class="full"><div class="top"><div><div class="h1">Welcome back</div><div class="sub">Enter name to personalize demo</div></div><span style="font-size:28px">🛒</span></div><input id="nameInput" class="input" value="Saif" placeholder="Your name"><input class="input" value="+971 50 123 4567"><button class="btn" onclick="saveName();go('home')">Login as Customer</button><button class="btn sec" onclick="saveName();go('driverDash')">Driver Login</button></div></section>
+
+<section class="screen" id="home"><div class="header"><div class="top"><div><div class="sub">Good morning 👋</div><div class="h1 userName">Saif</div><div class="sub">📍 Baniyas East, Abu Dhabi</div></div><button class="btn mini" onclick="theme()">Theme</button></div><input class="input" placeholder="Search supermarket or grocery"></div><div class="scroll"><div class="banner"><div><div class="small" style="color:white">LIVE ASSISTED SHOPPING</div><h2>Choose store.<br>Pick driver.</h2></div><div class="icon">🛵</div></div><div class="h2">Frequently Purchased</div><div class="grid"><div class="cat" onclick="go('builder')"><div class="emoji">🥛</div><b>Daily Essentials</b><div class="small">Milk, bread, eggs</div></div><div class="cat" onclick="go('builder')"><div class="emoji">🍎</div><b>Fruits & Vegetables</b><div class="small">Fresh items</div></div><div class="cat" onclick="go('builder')"><div class="emoji">🧼</div><b>Household Items</b><div class="small">Cleaning & home</div></div><div class="cat" onclick="go('builder')"><div class="emoji">🥤</div><b>Beverages</b><div class="small">Water, soda, juice</div></div></div><div class="h2">Nearby Supermarkets</div><div class="map"><div class="road"></div><div class="road2"></div><div class="pin" style="top:28px;left:74px"></div><div class="pin" style="top:75px;left:285px"></div><div class="u" style="top:59px;left:183px"></div></div><div class="card store"><div class="avatar">Y</div><div><b>Yas Mart</b><div class="sub">1.2 km • 15-20 min • ★ 4.5</div><div class="small">12 verified drivers available</div></div></div><button class="btn" onclick="go('stores')">Select Store</button></div><Nav></Nav></section>
+
+<section class="screen" id="builder"><div class="full"><div class="top"><button class="btn mini sec" onclick="go('home')">Back</button><div class="h1">Create Shopping List</div></div><div class="sub">Add up to 10 items first. If more are needed, tap “Add more items”.</div><div class="card"><b>Quick Suggestions</b><div class="chips"><span class="chip">🥛 Milk</span><span class="chip">Eggs</span><span class="chip">Bread</span><span class="chip">Cheese</span><span class="chip">Yogurt</span><span class="chip">🍎 Bananas</span><span class="chip">Tomatoes</span><span class="chip">Potatoes</span><span class="chip">🧼 Tissue Box</span><span class="chip">Dishwash Liquid</span><span class="chip">🥤 Water</span><span class="chip">Pepsi</span><span class="chip">Juice</span></div></div><input class="input" placeholder="Item name"><input class="input" placeholder="Quantity / notes"><button class="btn sec">Add Item</button><div class="card"><b>🥛 Daily Essentials</b><div class="item">Almarai Milk 1L x 2</div><div class="item">Eggs 30 pcs</div><div class="item">Bread</div></div><div class="card"><b>🍎 Fruits & Vegetables</b><div class="item">Bananas 1kg</div><div class="item">Tomatoes 2kg</div></div><div class="card"><b>🧼 Household Items</b><div class="item">Tissue Box</div><div class="item">Dishwashing Liquid</div></div><div class="card"><b>🥤 Beverages</b><div class="item">Water 6 pcs</div><div class="item">Pepsi 330ml x 6</div></div><button class="btn sec">Add more items</button><button class="btn" onclick="go('stores')">Save & Select Store</button></div></section>
+
+<section class="screen" id="stores"><div class="full"><div class="top"><button class="btn mini sec" onclick="go('home')">Back</button><div class="h1">Select Store</div></div><div class="card"><b>Yas Mart</b><div class="sub">Open • 1.2 km • 12 drivers nearby</div><button class="btn" onclick="go('drivers')">Choose Yas Mart</button></div><div class="card"><b>Three Star Supermarket</b><div class="sub">Open • 1.6 km • 8 drivers nearby</div><button class="btn" onclick="go('drivers')">Choose Store</button></div><div class="card"><b>Royal Gulf Supermarket</b><div class="sub">Open • 2.1 km</div><button class="btn" onclick="go('drivers')">Choose Store</button></div><div class="card"><b>Lulu Supermarket</b><div class="sub">Open • 3.4 km</div><button class="btn" onclick="go('drivers')">Choose Store</button></div></div></section>
+
+<section class="screen" id="drivers"><div class="full"><div class="top"><button class="btn mini sec" onclick="go('stores')">Back</button><div class="h1">Available Drivers</div></div><div class="sub">Selected store: Yas Mart</div><div class="card driver"><div class="avatar">D1</div><div style="flex:1"><div class="row"><b>Driver 001</b><span class="badge">Available</span></div><div class="sub">Verified Shopper • Bike</div><div class="small">⭐ 4.8 • 150 orders • 0.8 km • ETA 5 min</div><div class="row" style="margin-top:10px"><button class="btn mini sec" onclick="go('driverProfile')">View Profile</button><button class="btn mini" onclick="go('request')">Select</button></div></div></div><div class="card driver"><div class="avatar">D2</div><div style="flex:1"><div class="row"><b>Driver 002</b><span class="badge blue">Busy soon</span></div><div class="sub">Verified Shopper • Car</div><div class="small">⭐ 4.6 • 92 orders • 1.4 km • ETA 8 min</div></div></div></div></section>
+
+<section class="screen" id="driverProfile"><div class="full"><button class="btn mini sec" onclick="go('drivers')">Back</button><div class="center" style="height:auto;margin-top:10px"><div class="avatar" style="width:82px;height:82px;font-size:26px">D1</div><div class="h1" style="margin-top:12px">Driver 001</div><span class="badge">Verified Shopper</span></div><div class="card"><div class="row"><span>Rating</span><b>⭐ 4.8</b></div><div class="row"><span>Completed Orders</span><b>150</b></div><div class="row"><span>Vehicle</span><b>Bike</b></div><div class="row"><span>Language</span><b>English / Hindi</b></div></div><div class="card"><b>Customer Reviews</b><div class="review">Fast and helpful during live shopping.</div><div class="review">Showed all items clearly on camera.</div></div><button class="btn sec">❤️ Favorite Driver</button><button class="btn" onclick="go('request')">Select Driver</button></div></section>
+
+<section class="screen" id="request"><div class="full center"><div class="h1">Request Sent</div><p class="sub">Waiting for Driver 001 to accept your request...</p><button class="btn" onclick="go('tracker1')">Simulate Accepted</button><button class="btn sec" onclick="go('drivers')">Simulate Rejected</button></div></section>
+<section class="screen" id="tracker1"><div class="full"><div class="h1">Driver Tracker</div><div class="sub">Simple status tracker. No live map required.</div><div class="timeline"><div class="step done"><b>Driver accepted</b><div class="sub">Driver 001 accepted</div></div><div class="step done"><b>On the way to store</b><div class="sub">ETA 5 minutes</div></div><div class="step"><b>Reached store</b></div></div><button class="btn" onclick="go('live')">Driver Reached Store</button></div></section>
+<section class="screen" id="live"><div class="full"><div class="top"><div class="h1">Live Shopping</div><span class="badge red">LIVE</span></div><div class="video">Driver back camera view<div class="miniCam">Customer</div></div><div class="row"><button class="btn mini sec">Mute</button><button class="btn mini">Add Note</button><button class="btn mini sec">End</button></div><button class="btn" onclick="go('receipt')">Confirm Shopping Completed</button></div></section>
+<section class="screen" id="receipt"><div class="full"><div class="h1">Receipt Review</div><div class="receipt">Receipt Photo Placeholder</div><input class="input" value="86.50"><div class="card"><div class="row"><span>Receipt Amount</span><b>AED 86.50</b></div><div class="row"><span>Service Charge</span><b>AED 15.00</b></div><hr><div class="row price"><span>Total</span><span>AED 101.50</span></div></div><button class="btn" onclick="go('tracker2')">Approve Receipt</button><button class="btn sec">Request Clarification</button></div></section>
+<section class="screen" id="tracker2"><div class="full"><div class="h1">Delivery Tracker</div><div class="timeline"><div class="step done"><b>Driver left store</b></div><div class="step done"><b>On the way</b><div class="sub">ETA 7 minutes</div></div><div class="step"><b>Arriving soon</b></div><div class="step"><b>Reached customer</b></div></div><button class="btn" onclick="go('payment')">Driver Arrived</button></div></section>
+<section class="screen" id="payment"><div class="full center"><div class="h1">Driver Arrived</div><p class="sub">Please collect your items from Driver 001.</p><div class="price">AED 101.50</div><button class="btn">Pay Cash</button><button class="btn sec">Pay Card</button><button class="btn" onclick="go('completed')">Confirm Payment</button></div></section>
+<section class="screen" id="completed"><div class="full center"><div class="h1">Order Completed</div><p class="sub">Thank you for using EzShope.</p><button class="btn">Rate Driver</button><button class="btn sec" onclick="go('home')">Back Home</button></div></section>
+
+<section class="screen" id="orders"><div class="full"><div class="h1">Orders</div><div class="card"><div class="row"><b>Active Order</b><span class="badge">Shopping</span></div><div class="sub">Yas Mart • Driver 001 • AED 101.50</div><button class="btn" onclick="go('tracker2')">Track Order</button></div><div class="card"><b>Previous Order</b><div class="sub">Three Star Supermarket • Completed • AED 74.00</div></div><Nav></Nav></div></section>
+<section class="screen" id="profile"><div class="full"><div class="h1">Profile</div><div class="card"><b class="userName">Saif</b><div class="sub">+971 50 123 4567</div><div class="sub">Baniyas East, Abu Dhabi</div></div><button class="btn sec" onclick="theme()">Switch Theme</button><button class="btn sec">Payment Methods</button><button class="btn sec">Help & Support</button><button class="btn" onclick="go('login')">Logout</button><Nav></Nav></div></section>
+<section class="screen" id="liveEmpty"><div class="full center"><div class="h1">Live Shopping</div><p class="sub">No active live shopping session.</p><button class="btn" onclick="go('builder')">Start New Shopping Request</button><Nav></Nav></div></section>
+
+<section class="screen" id="driverDash"><div class="full">
+<div class="top"><div><div class="h1">Driver Login</div><div class="sub">Driver 001 • Verified Shopper • Online</div></div><span class="badge">Available</span></div>
+
+<div class="card">
+  <div class="row"><b>Driver Profile Strength</b><span class="badge blue">Premium</span></div>
+  <div class="sub">Show trust details to customer before they select the driver.</div>
+  <div class="item">✅ Verified Shopper Badge</div>
+  <div class="item">⭐ Rating: 4.8 / 5.0</div>
+  <div class="item">📦 Completed Orders: 150</div>
+  <div class="item">🏍️ Vehicle Type: Bike</div>
+  <div class="item">🗣️ Languages: English / Hindi / Arabic basic</div>
+</div>
+
+<div class="card">
+  <b>New Customer Request</b>
+  <div class="sub"><span class="userName">Saif</span> wants shopping from Yas Mart</div>
+  <div class="row" style="margin-top:10px"><span>Customer Location</span><b>Baniyas East</b></div>
+  <div class="row"><span>Store Distance</span><b>1.2 km</b></div>
+  <div class="row"><span>Expected Earning</span><b>AED 15.00</b></div>
+  <button class="btn" onclick="go('driverStatus')">Accept Request</button>
+  <button class="btn sec">Reject Request</button>
+</div>
+
+<div class="card">
+  <b>Driver Status Update</b>
+  <div class="sub">Driver can update live status for the customer.</div>
+  <button class="btn sec" onclick="go('driverStatus')">Open Status Controls</button>
+</div>
+
+<div class="card">
+  <b>Customer Shopping List</b>
+  <div class="item">🥛 Milk, Eggs, Bread</div>
+  <div class="item">🍎 Bananas, Tomatoes</div>
+  <div class="item">🧼 Tissue, Dishwash Liquid</div>
+  <button class="btn" onclick="go('live')">Start Live Call</button>
+</div>
+
+<div class="card">
+  <b>Driver Options</b>
+  <div class="item">❤️ Favorite Driver eligible</div>
+  <div class="item">💬 Customer chat support</div>
+  <div class="item">📸 Receipt capture required</div>
+  <div class="item">💳 Cash/Card collection supported</div>
+  <div class="item">🚨 Emergency support button</div>
+</div>
+
+<div class="card">
+  <div class="row"><span>Today Earnings</span><b>AED 75.00</b></div>
+  <div class="row"><span>Completed Today</span><b>5 Orders</b></div>
+  <div class="row"><span>Avg Shopping Time</span><b>18 min</b></div>
+</div>
+<button class="btn sec" onclick="go('login')">Logout Driver</button>
+</div></section>
+
+<section class="screen" id="driverStatus"><div class="full">
+<button class="btn mini sec" onclick="go('driverDash')">Back</button>
+<div class="h1">Driver Status Controls</div>
+<div class="sub">These buttons update what the customer sees in the tracker.</div>
+<div class="card"><b>Current Request</b><div class="sub"><span class="userName">Saif</span> • Yas Mart • Baniyas East</div></div>
+<button class="btn">✅ Accepted Request</button>
+<button class="btn">🏍️ On the way to store</button>
+<button class="btn">🏪 Reached store</button>
+<button class="btn">🛒 Shopping started</button>
+<button class="btn" onclick="go('live')">📹 Start Live Shopping Call</button>
+<button class="btn" onclick="go('driverReceipt')">📸 Upload Receipt</button>
+<button class="btn">📦 Left store</button>
+<button class="btn">🏠 Reached customer</button>
+<button class="btn">✅ Order completed</button>
+</div></section><section class="screen" id="driverReceipt"><div class="full">
+<button class="btn mini sec" onclick="go('driverStatus')">Back</button>
+<div class="h1">Receipt Capture</div>
+<div class="sub">Driver enters receipt amount and uploads receipt photo.</div>
+<div class="receipt">Tap to Capture Receipt Photo</div>
+<input class="input" value="86.50">
+<div class="card">
+<div class="row"><span>Receipt Amount</span><b>AED 86.50</b></div>
+<div class="row"><span>Service Charge</span><b>AED 15.00</b></div>
+<div class="row price"><span>Total</span><span>AED 101.50</span></div>
+</div>
+<button class="btn">Submit Receipt to Customer</button>
+<button class="btn sec" onclick="go('driverDash')">Back to Driver Dashboard</button>
+</div></section></div><script>
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');updateName()}
+function saveName(){let v=document.getElementById('nameInput').value.trim()||'Saif';localStorage.setItem('ezName',v);updateName()}
+function updateName(){let n=localStorage.getItem('ezName')||'Saif';document.querySelectorAll('.userName').forEach(e=>e.textContent=n)}
+function theme(){let r=document.documentElement,c=getComputedStyle(r).getPropertyValue('--p').trim();r.style.setProperty('--p',c==='#e50914'?'#1479ff':'#e50914')}
+document.querySelectorAll('Nav').forEach(n=>n.outerHTML='<div class="nav"><button class="on" onclick="go(\'home\')"><span class="ico">⌂</span>Home</button><button onclick="go(\'liveEmpty\')"><span class="ico">◉</span>Live</button><button onclick="go(\'orders\')"><span class="ico">▤</span>Orders</button><button onclick="go(\'profile\')"><span class="ico">●</span>Profile</button></div>');
+updateName()
+</script></body></html>
